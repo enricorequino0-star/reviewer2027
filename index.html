@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0}</style></head><body>
-<title>PCGSAT Practice Watch</title>
+<title>Xeno Reviewer</title>
 <style>
 /* layout: single column: setup > question with countdown > review */
-:root{--bg:#eef3f6;--card:#fff;--fg:#0c2233;--mut:#526b7c;--line:#c9d8e2;--acc:#0a5c8f;--on:#fff;--hot:#c2410c;--ok:#13734a;--no:#b42318}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#071622;--card:#0f2434;--fg:#e6f0f6;--mut:#93aabb;--line:#254256;--acc:#58b7e8;--on:#06202f;--hot:#fb923c;--ok:#4ade80;--no:#f87171;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#071622;--card:#0f2434;--fg:#e6f0f6;--mut:#93aabb;--line:#254256;--acc:#58b7e8;--on:#06202f;--hot:#fb923c;--ok:#4ade80;--no:#f87171;color-scheme:dark}
+:root{--bg:#e9f0f8;--card:#fff;--fg:#0b1f3a;--mut:#4a607d;--line:#c3d3e8;--acc:#123a73;--on:#fff;--hot:#b45309;--ok:#13734a;--no:#b42318}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#07142a;--card:#0e2142;--fg:#eaf1fb;--mut:#9db1ce;--line:#27436e;--acc:#f2c14e;--on:#131a26;--hot:#fb923c;--ok:#4ade80;--no:#f87171;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#07142a;--card:#0e2142;--fg:#eaf1fb;--mut:#9db1ce;--line:#27436e;--acc:#f2c14e;--on:#131a26;--hot:#fb923c;--ok:#4ade80;--no:#f87171;color-scheme:dark}
 body{background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif}
 main{max-width:640px;margin:auto;padding-block:24px;padding-inline:16px}
 h1{font-size:1.8rem;margin:0;border-bottom:6px solid var(--hot);padding-bottom:8px}
@@ -18,8 +18,11 @@ label{display:block;margin:10px 0}select{width:100%;display:block}
 .bar{height:10px;background:var(--line);margin-top:8px}.bar i{display:block;height:100%;background:var(--acc)}.low i{background:var(--hot)}
 .q{font-size:1.15rem;font-weight:600;white-space:pre-line}
 .ok{color:var(--ok)}.no{color:var(--no)}small{color:var(--mut)}
+.hero{background:#0b1f3a;color:#fff;border-radius:12px;border-bottom:6px solid #f2c14e;overflow:hidden;text-align:center}
+.hero h1{border:0;padding:0;font-size:2.2rem;letter-spacing:.02em}.kick{margin:14px 0 0;font-size:.75rem;letter-spacing:.14em;color:#f2c14e}
+.quote{margin:0;padding:12px 16px;font-weight:600;background:#2b78b8}.hero.mini svg{display:none}.go{width:100%}
 </style>
-<main><h1>PCGSAT Practice Watch</h1><div id="app"></div></main>
+<main><header class="hero"><p class="kick">UNOFFICIAL PCGSAT REVIEWER</p><h1>Xeno Reviewer</h1><svg viewBox="0 0 340 170" role="img" aria-label="Tatlong naka-uniporme na sumasaludo" style="display:block;width:100%"><circle cx="170" cy="66" r="62" fill="#f2c14e" opacity=".25"/><g transform="translate(10,0)"><path d="M12 150V98q0-20 38-20t38 20v52z" fill="#1d4e89"/><path d="M38 79l12 18 12-18z" fill="#fff"/><path d="M47 88h6l3 30-6 8-6-8z" fill="#0b1f3a"/><rect x="43" y="66" width="14" height="16" fill="#c98d62"/><circle cx="50" cy="50" r="22" fill="#c98d62"/><path d="M25 36q25-26 50 0z" fill="#fff"/><rect x="25" y="34" width="50" height="7" rx="3" fill="#0b1f3a"/><circle cx="50" cy="28" r="4" fill="#f2c14e"/><circle cx="42" cy="50" r="2.5" fill="#1c1410"/><circle cx="58" cy="50" r="2.5" fill="#1c1410"/><path d="M41 59q9 8 18 0" stroke="#1c1410" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M80 100l22-30-30-28" stroke="#1d4e89" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="71" cy="41" r="7" fill="#c98d62"/><rect x="19" y="97" width="16" height="4" fill="#f2c14e"/><rect x="62" y="112" width="15" height="6" fill="#f2c14e"/></g><g transform="translate(115,0)"><circle cx="30" cy="60" r="10" fill="#1c1410"/><path d="M12 150V98q0-20 38-20t38 20v52z" fill="#1d4e89"/><path d="M38 79l12 18 12-18z" fill="#fff"/><path d="M47 88h6l3 30-6 8-6-8z" fill="#0b1f3a"/><rect x="43" y="66" width="14" height="16" fill="#e0a97e"/><circle cx="50" cy="50" r="22" fill="#e0a97e"/><path d="M25 36q25-26 50 0z" fill="#fff"/><rect x="25" y="34" width="50" height="7" rx="3" fill="#0b1f3a"/><circle cx="50" cy="28" r="4" fill="#f2c14e"/><circle cx="42" cy="50" r="2.5" fill="#1c1410"/><circle cx="58" cy="50" r="2.5" fill="#1c1410"/><path d="M41 59q9 8 18 0" stroke="#1c1410" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M80 100l22-30-30-28" stroke="#1d4e89" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="71" cy="41" r="7" fill="#e0a97e"/><rect x="19" y="97" width="16" height="4" fill="#f2c14e"/><rect x="62" y="112" width="15" height="6" fill="#f2c14e"/></g><g transform="translate(220,0)"><path d="M12 150V98q0-20 38-20t38 20v52z" fill="#1d4e89"/><path d="M38 79l12 18 12-18z" fill="#fff"/><path d="M47 88h6l3 30-6 8-6-8z" fill="#0b1f3a"/><rect x="43" y="66" width="14" height="16" fill="#a96f4a"/><circle cx="50" cy="50" r="22" fill="#a96f4a"/><path d="M25 36q25-26 50 0z" fill="#fff"/><rect x="25" y="34" width="50" height="7" rx="3" fill="#0b1f3a"/><circle cx="50" cy="28" r="4" fill="#f2c14e"/><circle cx="42" cy="50" r="2.5" fill="#1c1410"/><circle cx="58" cy="50" r="2.5" fill="#1c1410"/><path d="M41 59q9 8 18 0" stroke="#1c1410" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M80 100l22-30-30-28" stroke="#1d4e89" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="71" cy="41" r="7" fill="#a96f4a"/><rect x="19" y="97" width="16" height="4" fill="#f2c14e"/><rect x="62" y="112" width="15" height="6" fill="#f2c14e"/></g><path d="M0 150q21-12 42 0t43 0 43 0 42 0 43 0 43 0 42 0 42 0v20H0z" fill="#2b78b8"/></svg><p class="quote" id="quote">Kaya mo ito. Isang tanong sa bawat pagkakataon.</p></header><div id="app"></div></main>
 <script>
 const mix=(a,r=Math.random)=>{a=[...a];for(let k=a.length-1;k>0;k--){const j=r()*(k+1)|0;[a[k],a[j]]=[a[j],a[k]]}return a};
 // [question, correct, wrong, wrong, wrong, explanation]
@@ -209,7 +212,11 @@ const app=document.getElementById('app');
 let Q,i,ans,tick,end,per,mode;
 function el(t,txt,c){const e=document.createElement(t);if(txt!=null)put(e,txt);if(c)e.className=c;return e}
 function best(){try{return localStorage.getItem('pcgbest')}catch(e){return null}}
-function home(){clearInterval(tick);
+
+const CHEER=["Kaya mo ito. Isang tanong sa bawat pagkakataon.","Ang disiplina ngayon, uniporme bukas.","Hinga nang malalim, basahing mabuti, sumagot.","Bawat practice ay isang hakbang palapit sa pangarap mo.","Ang pagkakamali sa practice ay aral para sa exam.","Para sa pamilya at sa bayan, tuloy lang!","Hindi kailangang perpekto. Kailangang tuloy-tuloy."];
+const cheer=()=>CHEER[Math.random()*CHEER.length|0];
+function look(full){document.querySelector('.hero').classList.toggle('mini',!full);document.getElementById('quote').textContent=cheer()}
+function home(){clearInterval(tick);look(true);
 app.innerHTML=`<div class="card"><label>Subject<select id="s"><option value="all">Full mock (all subjects)</option></select></label>
 <label>Number of questions<select id="n"><option>10</option><option selected>20</option><option value="50">50</option><option>100</option><option>200</option><option>500</option></select></label>
 <label>Time pressure<select id="m"><option value="q45">45 seconds per question</option><option value="q25">25 seconds per question (hard)</option><option value="q15">15 seconds per question (extreme)</option><option value="t">Whole exam clock, 40 seconds per item, can skip</option></select></label>
@@ -218,7 +225,7 @@ app.firstElementChild.append(btn('Neuro Reviewer →',neuro));
 for(const k in B){const o=el('option',k);o.value=k;s.append(o)}
 if(best())b.textContent='Last score on this device: '+best();
 start.onclick=()=>{Q=pick(s.value,+n.value).map(o=>({...o,o:mix(o.x.slice(1,5))}));ans=[];i=0;mode=m.value;per=mode=='t'?40*Q.length:+mode.slice(1);end=Date.now()+per*1000;show(true)}}
-function show(reset){clearInterval(tick);if(i>=Q.length)return done();
+function show(reset){clearInterval(tick);document.querySelector('.hero').classList.add('mini');if(reset&&i%5==0)look(false);if(i>=Q.length)return done();
 if(reset&&mode!='t')end=Date.now()+per*1000;
 const q=Q[i],c=el('div',null,'card'),r=el('div',null,'row'),t=el('b'),bar=el('div',null,'bar'),f=el('i');bar.append(f);
 r.append(el('span',`Question ${i+1} of ${Q.length} · ${q.k}`),t);c.append(r,bar,el('p',(q.x[0][0]=='§'?'Which figure comes next?\n':'')+q.x[0],'q'));
@@ -230,12 +237,12 @@ function next(){i++;if(mode=='t'&&i>=Q.length){const u=Q.findIndex((_,k)=>ans[k]
 if(mode=='t'&&Q.looped)while(i<Q.length&&ans[i]!=null)i++;show(true)}
 function done(){clearInterval(tick);const n=Q.filter((q,k)=>ans[k]===q.x[1]).length,sc=`${n}/${Q.length} (${Math.round(n/Q.length*100)}%)`;
 try{localStorage.setItem('pcgbest',sc)}catch(e){}
-const c=el('div',null,'card');c.append(el('h2','Score: '+sc));
+const c=el('div',null,'card');c.append(el('h2','Score: '+sc));look(true);c.append(el('p',n/Q.length>=.8?'Mahusay! Saludo sa sipag mo. 🫡':n/Q.length>=.5?'Maganda ang laban mo! Balikan ang mga mali at subukan ulit. 💪':'Huwag sumuko. Basahin ang mga paliwanag, tapos isa pang take. Kaya mo yan! ⚓','q'));
 const by={};Q.forEach((q,k)=>{by[q.k]=by[q.k]||[0,0];by[q.k][1]++;if(ans[k]===q.x[1])by[q.k][0]++});
 for(const k in by)c.append(el('div',`${k}: ${by[k][0]} of ${by[k][1]}`));
 const a=el('button','Practice again','go');a.onclick=home;const p=el('p');p.append(a);c.append(p);app.replaceChildren(c);
 Q.forEach((q,k)=>{const d=el('div',null,'card'),ok=ans[k]===q.x[1];d.append(el('p',(q.x[0][0]=='§'?'Which figure comes next?\n':'')+q.x[0],'q'),el('div',(ok?'✓ Your answer: ':'✗ Your answer: ')+(ans[k]??'none'),ok?'ok':'no'),el('div','Correct: '+q.x[1]),el('small',q.x[5]));app.append(d)})}
-function page(title,...kids){clearInterval(tick);const c=el('div',null,'card'),b=el('button','← Bumalik');b.onclick=title=='Neuro Reviewer'?home:neuro;c.append(b,el('h2',title),...kids);app.replaceChildren(c);scrollTo(0,0);return c}
+function page(title,...kids){clearInterval(tick);look(false);const c=el('div',null,'card'),b=el('button','← Bumalik');b.onclick=title=='Neuro Reviewer'?home:neuro;c.append(b,el('h2',title),...kids);app.replaceChildren(c);scrollTo(0,0);return c}
 function btn(t,f,c){const b=el('button',t,c||'opt');b.onclick=f;return b}
 function clock(c,sec,after){const t=el('p',null,'q');c.append(t);const stop=Date.now()+sec*1000;clearInterval(tick);const run=()=>{const s=Math.max(0,Math.ceil((stop-Date.now())/1000));t.textContent=`Oras: ${s/60|0}:${String(s%60).padStart(2,'0')}`;if(!s){clearInterval(tick);t.textContent='Tapos na ang oras.';after&&after()}};tick=setInterval(run,200);run()}
 function neuro(){const c=page('Neuro Reviewer',el('p','Practice para masanay sa format. Walang opisyal na koneksyon sa PCG o sa alinmang testing center.'));
