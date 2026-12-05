@@ -24,8 +24,26 @@ label{display:block;margin:10px 0}select{width:100%;display:block}
 :root[data-theme="sepia"]{--bg:#f1e6d0;--card:#fbf4e4;--fg:#3b2f1e;--mut:#6d5c42;--line:#d8c6a3;--acc:#6b4a1f;--on:#fff;--hot:#a3480d;--ok:#2f6b32;--no:#9c2a1c;color-scheme:light}
 .tools{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:12px}.tools button{padding:8px 12px}
 :root.calm *{animation:none!important;transition:none!important}
+body{font-family:Inter,"Segoe UI",system-ui,-apple-system,sans-serif}
+main{padding-bottom:110px}
+.hero{border-radius:22px;border-bottom:0;background:linear-gradient(160deg,#0b1f3a,#16457f);box-shadow:0 10px 30px #0b1f3a33}
+.hero svg{max-height:150px}.quote{background:#ffffff1a;font-size:.95em}
+.card{border-radius:18px;padding:20px;box-shadow:0 4px 18px #0b1f3a14}
+button,select{border-radius:12px;min-height:48px}
+button{transition:transform .12s,border-color .12s,box-shadow .12s}button:hover{border-color:var(--acc);box-shadow:0 3px 12px #0b1f3a22}button:active{transform:scale(.98)}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.go{border-radius:14px;min-height:54px;font-size:1.05em}.opt{padding:14px 16px;margin-top:10px;border-width:1.5px}
+label{font-weight:600}label select{margin-top:6px;font-weight:400}
+.bar{border-radius:99px;overflow:hidden}.q{line-height:1.45}
+.hub,.menu{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:start}.hub>p,.hub>.go,.menu>*{grid-column:1/-1}.menu>.opt{grid-column:auto}
+.hub>.opt,.menu>.opt{margin:0;min-height:76px;font-weight:600;text-align:center}.hub>p{margin:0}
+.tools button{border-radius:99px;min-height:42px;font-size:.9em}
+#nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:4px;background:var(--card);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));z-index:5}
+#nav button{flex:1;max-width:120px;border:0;background:none;box-shadow:none;padding:4px;font-size:12px;font-weight:600;line-height:1.3}#nav span{display:block;font-size:22px}#nav button[aria-current]{background:var(--bg);color:var(--acc)}
+@media (prefers-reduced-motion:reduce){button{transition:none}}
 </style>
 <main><header class="hero"><p class="kick">REVIEWER</p><h1>Xeno Reviewer</h1><svg viewBox="0 0 340 170" role="img" aria-label="Three uniformed personnel saluting" style="display:block;width:100%"><circle cx="170" cy="66" r="62" fill="#f2c14e" opacity=".25"/><g transform="translate(10,0)"><path d="M12 150V98q0-20 38-20t38 20v52z" fill="#1d4e89"/><path d="M38 79l12 18 12-18z" fill="#fff"/><path d="M47 88h6l3 30-6 8-6-8z" fill="#0b1f3a"/><rect x="43" y="66" width="14" height="16" fill="#c98d62"/><circle cx="50" cy="50" r="22" fill="#c98d62"/><path d="M25 36q25-26 50 0z" fill="#fff"/><rect x="25" y="34" width="50" height="7" rx="3" fill="#0b1f3a"/><circle cx="50" cy="28" r="4" fill="#f2c14e"/><circle cx="42" cy="50" r="2.5" fill="#1c1410"/><circle cx="58" cy="50" r="2.5" fill="#1c1410"/><path d="M41 59q9 8 18 0" stroke="#1c1410" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M80 100l22-30-30-28" stroke="#1d4e89" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="71" cy="41" r="7" fill="#c98d62"/><rect x="19" y="97" width="16" height="4" fill="#f2c14e"/><rect x="62" y="112" width="15" height="6" fill="#f2c14e"/></g><g transform="translate(115,0)"><circle cx="30" cy="60" r="10" fill="#1c1410"/><path d="M12 150V98q0-20 38-20t38 20v52z" fill="#1d4e89"/><path d="M38 79l12 18 12-18z" fill="#fff"/><path d="M47 88h6l3 30-6 8-6-8z" fill="#0b1f3a"/><rect x="43" y="66" width="14" height="16" fill="#e0a97e"/><circle cx="50" cy="50" r="22" fill="#e0a97e"/><path d="M25 36q25-26 50 0z" fill="#fff"/><rect x="25" y="34" width="50" height="7" rx="3" fill="#0b1f3a"/><circle cx="50" cy="28" r="4" fill="#f2c14e"/><circle cx="42" cy="50" r="2.5" fill="#1c1410"/><circle cx="58" cy="50" r="2.5" fill="#1c1410"/><path d="M41 59q9 8 18 0" stroke="#1c1410" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M80 100l22-30-30-28" stroke="#1d4e89" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="71" cy="41" r="7" fill="#e0a97e"/><rect x="19" y="97" width="16" height="4" fill="#f2c14e"/><rect x="62" y="112" width="15" height="6" fill="#f2c14e"/></g><g transform="translate(220,0)"><path d="M12 150V98q0-20 38-20t38 20v52z" fill="#1d4e89"/><path d="M38 79l12 18 12-18z" fill="#fff"/><path d="M47 88h6l3 30-6 8-6-8z" fill="#0b1f3a"/><rect x="43" y="66" width="14" height="16" fill="#a96f4a"/><circle cx="50" cy="50" r="22" fill="#a96f4a"/><path d="M25 36q25-26 50 0z" fill="#fff"/><rect x="25" y="34" width="50" height="7" rx="3" fill="#0b1f3a"/><circle cx="50" cy="28" r="4" fill="#f2c14e"/><circle cx="42" cy="50" r="2.5" fill="#1c1410"/><circle cx="58" cy="50" r="2.5" fill="#1c1410"/><path d="M41 59q9 8 18 0" stroke="#1c1410" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M80 100l22-30-30-28" stroke="#1d4e89" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="71" cy="41" r="7" fill="#a96f4a"/><rect x="19" y="97" width="16" height="4" fill="#f2c14e"/><rect x="62" y="112" width="15" height="6" fill="#f2c14e"/></g><path d="M0 150q21-12 42 0t43 0 43 0 42 0 43 0 43 0 42 0 42 0v20H0z" fill="#2b78b8"/></svg><p class="quote" id="quote">You can do this. One question at a time.</p></header><div class="tools"><button id="night" type="button">🌙 Night mode</button><button id="gear" type="button">⚙️ Settings</button></div><div id="app"></div></main>
+<nav id="nav" aria-label="Main menu"></nav>
 <script>
 const mix=(a,r=Math.random)=>{a=[...a];for(let k=a.length-1;k>0;k--){const j=r()*(k+1)|0;[a[k],a[j]]=[a[j],a[k]]}return a};
 // [question, correct, wrong, wrong, wrong, explanation]
@@ -232,7 +250,7 @@ app.innerHTML=`<div class="card"><label>Subject<select id="s"><option value="all
 <label>Number of questions<select id="n"><option>10</option><option selected>20</option><option value="50">50</option><option>100</option><option>200</option><option>500</option></select></label>
 <label>Time pressure<select id="m"><option value="q45">45 seconds per question</option><option value="q25">25 seconds per question (hard)</option><option value="q15">15 seconds per question (extreme)</option><option value="none">No timer (relaxed review)</option><option value="t">Whole exam clock, 40 seconds per item, can skip</option></select></label>
 <button class="go" id="start">Start practice</button><p><small id="b"></small></p><p><small>Unofficial reviewer. These are original practice questions, not actual PCGSAT items, and the timings are practice settings.</small></p></div>`;
-app.firstElementChild.append(btn('Agency Reviewers →',agencies),btn('Neuro Reviewer →',neuro));
+
 for(const k in B){const o=el('option',k);o.value=k;s.append(o)}
 if(best())b.textContent='Last score on this device: '+best();
 hub();
@@ -335,9 +353,16 @@ c.append(btn('Compute BMI',()=>{const m=h.value/100,b=w.value/(m*m);out.textCont
 const r=field(c,'Run (distance and time)','text'),p=field(c,'Push-ups','number'),u=field(c,'Sit-ups','number');
 c.append(btn('Save today’s training',()=>{if(!r.value&&!p.value&&!u.value)return;set('xfit',[...get('xfit',[]),{d:day(),r:r.value,p:p.value,u:u.value}].slice(-100));fitness()},'go'));
 get('xfit',[]).slice(-14).reverse().forEach(e=>c.append(el('div',`${e.d}: run ${e.r||'-'}, push-ups ${e.p||'-'}, sit-ups ${e.u||'-'}`)))}
-function hub(){const c=el('div',null,'card'),n=daysLeft(),done=get('xdays',[]).includes(day());
+function hub(){const c=el('div',null,'card hub'),n=daysLeft(),done=get('xdays',[]).includes(day());
 c.append(el('p',`🔥 Streak: ${streak()} day(s)`+(n!=null&&n>=0?`  ·  📅 ${n} day(s) to exam`:''),'q'),btn(done?'Daily challenge: done today ✓ (play again)':'Daily challenge: 20 questions',()=>begin(pick('all',20),true),'go'),
 btn(`Review my mistakes (${get('xmiss',[]).length})`,()=>saved('My mistakes','xmiss','No mistakes saved yet.')),btn(`Bookmarks (${get('xmarks',[]).length})`,()=>saved('Bookmarks','xmarks','No bookmarks yet. Tap the star during a quiz.')),btn('Progress',progress),btn('Exam countdown',countdown),btn('Study notes',notes),btn('BMI and training log',fitness));app.append(c)}
+
+const NAV=[['🏠','Home',()=>home()],['🔁','Mistakes',()=>saved('My mistakes','xmiss','No mistakes saved yet.')],['🎖️','Agencies',()=>agencies()],['🧠','Neuro',()=>neuro()],['📈','Progress',()=>progress()]];
+const navEl=document.getElementById('nav');
+NAV.forEach(([icon,name,go])=>{const b=el('button'),i=el('span',icon);i.setAttribute('aria-hidden','true');b.type='button';b.append(i,name);b.onclick=()=>{go();mark(name);scrollTo(0,0)};navEl.append(b)});
+function mark(name){[...navEl.children].forEach(b=>b.lastChild.textContent==name?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))}
+function layout(){const q=busy();navEl.hidden=q;document.querySelector('.tools').hidden=q;const h=app.querySelector('h2');if(h&&h.textContent=='Neuro Reviewer')h.parentNode.classList.add('menu');const t=h?h.textContent:'';mark(app.querySelector('#start')?'Home':t=='My mistakes'?'Mistakes':t=='Agency Reviewers'?'Agencies':t=='Neuro Reviewer'?'Neuro':t=='Progress'?'Progress':'')}
+new MutationObserver(layout).observe(app,{childList:true});
 
 home();
 </script>
