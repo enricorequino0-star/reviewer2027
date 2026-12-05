@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0}</style></head><body>
+<title>PCGSAT Practice Watch</title>
+<style>
+/* layout: single column: setup > question with countdown > review */
+:root{--bg:#eef3f6;--card:#fff;--fg:#0c2233;--mut:#526b7c;--line:#c9d8e2;--acc:#0a5c8f;--on:#fff;--hot:#c2410c;--ok:#13734a;--no:#b42318}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#071622;--card:#0f2434;--fg:#e6f0f6;--mut:#93aabb;--line:#254256;--acc:#58b7e8;--on:#06202f;--hot:#fb923c;--ok:#4ade80;--no:#f87171;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#071622;--card:#0f2434;--fg:#e6f0f6;--mut:#93aabb;--line:#254256;--acc:#58b7e8;--on:#06202f;--hot:#fb923c;--ok:#4ade80;--no:#f87171;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding-block:24px;padding-inline:16px}
+h1{font-size:1.8rem;margin:0;border-bottom:6px solid var(--hot);padding-bottom:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px;margin-top:16px}
+button,select{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:11px 14px}
+button{cursor:pointer}.go{background:var(--acc);color:var(--on);border:0;font-weight:700}
+.opt{display:block;width:100%;text-align:left;margin-top:8px}.opt:hover{border-color:var(--acc)}
+label{display:block;margin:10px 0}select{width:100%;display:block}
+.row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--mut);font-variant-numeric:tabular-nums}
+.bar{height:10px;background:var(--line);margin-top:8px}.bar i{display:block;height:100%;background:var(--acc)}.low i{background:var(--hot)}
+.q{font-size:1.15rem;font-weight:600;white-space:pre-line}
+.ok{color:var(--ok)}.no{color:var(--no)}small{color:var(--mut)}
+</style>
+<main><h1>PCGSAT Practice Watch</h1><div id="app"></div></main>
+<script>
+const mix=(a,r=Math.random)=>{a=[...a];for(let k=a.length-1;k>0;k--){const j=r()*(k+1)|0;[a[k],a[j]]=[a[j],a[k]]}return a};
+// [question, correct, wrong, wrong, wrong, explanation]
+const B={
+"Verbal":[
+["Synonym of VIGILANT","Watchful","Careless","Violent","Proud","Vigilant means alert to danger."],
+["Antonym of SCARCE","Abundant","Rare","Costly","Tiny","Scarce means in short supply."],
+["Synonym of RESCUE","Save","Abandon","Search","Report","To rescue is to save from danger."],
+["Antonym of HOSTILE","Friendly","Angry","Armed","Distant","Hostile means unfriendly."],
+["Anchor : Ship :: Brake : ___","Car","Road","Wheelbarrow oil","Driver","An anchor holds a ship; a brake stops a car."],
+["Captain : Ship :: Pilot : ___","Aircraft","Airport","Sky","Passenger","Each commands that vehicle."],
+["Choose the correct sentence.","Each of the sailors has a life vest.","Each of the sailors have a life vest.","Each of the sailor has a life vest.","Each of the sailors having a life vest.","'Each' takes a singular verb."],
+["The team ___ on patrol since 5 a.m.","has been","is","are being","be","'Since' calls for the present perfect."],
+["Neither the officer nor the crew members ___ aware.","were","was","is","has","The verb agrees with the nearer subject."],
+["Correct spelling","Maintenance","Maintainance","Maintenence","Maintanance","Maintenance."],
+["She is good ___ swimming.","at","in to","on","for","The idiom is 'good at'."],
+["'Once in a blue moon' means","Very rarely","Every night","During storms","Suddenly","It describes rare events."],
+["Synonym of DILIGENT","Hardworking","Lazy","Clever","Quiet","Diligent means careful and hardworking."],
+["Synonym of IMMINENT","About to happen","Famous","Unlikely","Delayed","Imminent means coming very soon."],
+["Synonym of PRUDENT","Careful","Reckless","Proud","Generous","Prudent means showing good judgment."],
+["Synonym of ASSIST","Help","Hinder","Watch","Command","To assist is to help."],
+["Antonym of EXPAND","Contract","Enlarge","Extend","Explain","Contract means become smaller."],
+["Antonym of VICTORY","Defeat","Triumph","Battle","Prize","Defeat is losing."],
+["Antonym of TRANSPARENT","Opaque","Clear","Thin","Bright","Opaque blocks light."],
+["Doctor : Hospital :: Teacher : ___","School","Lesson","Student","Chalk","Place of work."],
+["Fish : School :: Wolf : ___","Pack","Herd","Flock","Swarm","A group of wolves is a pack."],
+["The report ___ by the officer yesterday.","was submitted","is submitted","has submitting","submits","Past passive."],
+["If I ___ you, I would study tonight.","were","am","is","be","Subjunctive mood."],
+["Which word is spelled correctly?","Necessary","Neccessary","Necesary","Neccesary","Necessary."]],
+"Numerical":[
+["What is 15% of 240?","36","24","32","42","0.15 × 240 = 36."],
+["A boat travels 45 km in 1.5 hours. What is its speed?","30 km/h","45 km/h","25 km/h","67.5 km/h","45 ÷ 1.5 = 30."],
+["Solve: 3x + 7 = 31","8","7","9","12","3x = 24."],
+["3/4 + 1/8 =","7/8","4/12","1/2","5/8","6/8 + 1/8."],
+["8 + 6 × 3 − 4 =","22","38","14","2","Multiply first: 8 + 18 − 4."],
+["The average of 12, 18, 21 and 29 is","20","19","21","22","80 ÷ 4."],
+["A ₱800 item is discounted 25%. New price?","₱600","₱775","₱200","₱640","800 × 0.75."],
+["6 workers finish a job in 10 days. At the same rate, 15 workers need","4 days","25 days","5 days","6 days","60 worker-days ÷ 15."],
+["Area of a rectangle 14 m by 9 m","126 m²","46 m²","23 m²","136 m²","14 × 9."],
+["The ratio of men to women is 3:2 in a group of 40. How many women?","16","24","20","15","40 ÷ 5 × 2."],
+["Fuel use is 12 L per hour. How much for 3 h 30 min?","42 L","36 L","40 L","45 L","12 × 3.5."],
+["√196 =","14","16","13","18","14² = 196."]],
+"Logical Reasoning":[
+["2, 6, 12, 20, 30, ___","42","40","36","44","Differences are 4, 6, 8, 10, 12."],
+["3, 6, 12, 24, ___","48","36","30","42","Each term doubles."],
+["1, 1, 2, 3, 5, 8, ___","13","11","12","16","Add the previous two."],
+["81, 27, 9, 3, ___","1","0","2","6","Divide by 3."],
+["A, C, F, J, ___","O","N","M","P","Jumps of 2, 3, 4, 5."],
+["▲ ■ ● ▲ ■ ___","●","▲","■","◆","The three shapes repeat."],
+["↑ → ↓ ← ↑ ___","→","↓","←","↑","The arrow turns 90° clockwise."],
+["Which does not belong?","Carrot","Mango","Banana","Papaya","The others are fruits."],
+["All cutters are vessels. All vessels float. Therefore:","All cutters float","All floating things are cutters","All vessels are cutters","No cutter floats","The statements chain together."],
+["You face north, turn right, turn right, then turn left. You now face","East","West","South","North","North → east → south → east."],
+["Ana is taller than Ben. Ben is taller than Carl. Who is shortest?","Carl","Ana","Ben","Cannot tell","Ana > Ben > Carl."],
+["If SEA is coded TFB, then MAP is coded","NBQ","LZO","NBP","OCR","Each letter moves forward by one."]],
+"General Information":[
+["The Philippine Coast Guard is attached to the","Department of Transportation","Department of National Defense","Department of the Interior and Local Government","Department of Justice","RA 9993 places it under the transportation department."],
+["Which law is the Philippine Coast Guard Law of 2009?","RA 9993","RA 9163","RA 7160","RA 6713","Republic Act No. 9993."],
+["The current Philippine Constitution was ratified in","1987","1973","1935","1991","It was ratified in February 1987."],
+["The Bill of Rights is in which Article of the 1987 Constitution?","Article III","Article II","Article VI","Article VII","Article III."],
+["Under UNCLOS, an exclusive economic zone extends up to","200 nautical miles","12 nautical miles","24 nautical miles","350 nautical miles","12 is the territorial sea."],
+["The left side of a ship, facing forward, is called","Port","Starboard","Stern","Bow","Starboard is the right side."],
+["The front part of a ship is the","Bow","Stern","Keel","Port","The stern is the rear."],
+["The international radio distress call for life-threatening emergencies is","Mayday","Pan-pan","Securité","Roger","Pan-pan signals urgency without immediate danger."],
+["Who is considered the first President of the Philippines?","Emilio Aguinaldo","Manuel Quezon","Jose Rizal","Manuel Roxas","He led the First Republic."],
+["The largest island in the Philippines is","Luzon","Mindanao","Palawan","Samar","Luzon, followed by Mindanao."],
+["Which gas do plants take in for photosynthesis?","Carbon dioxide","Oxygen","Nitrogen","Hydrogen","They release oxygen."],
+["Instrument that measures air pressure","Barometer","Thermometer","Anemometer","Hygrometer","An anemometer measures wind speed."],
+["The right side of a ship, facing forward, is called","Starboard","Port","Bow","Stern","Port is the left side."],
+["One nautical mile equals","1,852 meters","1,000 meters","1,609 meters","2,000 meters","Defined as 1,852 m."],
+["A speed of one knot means","1 nautical mile per hour","1 kilometer per hour","1 mile per minute","1 meter per second","Knots measure nautical miles per hour."],
+["The legislative branch of the Philippines is the","Congress","Supreme Court","Cabinet","Ombudsman","Congress makes laws."],
+["How many senators make up the Philippine Senate?","24","12","50","100","The Constitution sets 24."],
+["The term of the President under the 1987 Constitution is","6 years","4 years","3 years","5 years","Six years, with no reelection."],
+["The national hero who wrote Noli Me Tangere","Jose Rizal","Andres Bonifacio","Apolinario Mabini","Marcelo del Pilar","Published in 1887."],
+["Philippine Independence was proclaimed in Kawit on","June 12, 1898","July 4, 1946","August 30, 1896","December 30, 1896","Proclaimed by Aguinaldo."],
+["The highest mountain in the Philippines is","Mount Apo","Mount Pulag","Mount Mayon","Mount Pinatubo","Mount Apo is in Mindanao."],
+["Water boils at sea level at","100 °C","90 °C","80 °C","120 °C","Standard pressure."],
+["The main cause of ocean tides is the","Moon's gravity","Wind","Earth's core heat","Rainfall","The Moon has the largest effect."],
+["Instrument used to find direction","Compass","Barometer","Odometer","Altimeter","A compass shows heading."]]};
+B.Verbal[4][3]="Fuel";
+const syn="abundant:plentiful brave:courageous rapid:swift ancient:old conceal:hide obtain:get vacant:empty accurate:exact feeble:weak commence:begin terminate:end vital:essential candid:frank tranquil:calm hazard:danger purchase:buy reluctant:unwilling enormous:huge assemble:gather observe:notice mandatory:required fatigue:tiredness amiable:friendly brief:short cautious:careful",ant="ascend:descend arrive:depart increase:decrease accept:reject ancient:modern generous:stingy permanent:temporary shallow:deep victory:defeat humble:arrogant rigid:flexible include:exclude optimistic:pessimistic import:export strengthen:weaken guilty:innocent major:minor praise:criticize ally:enemy dawn:dusk reveal:conceal brave:cowardly maximum:minimum reward:punishment calm:agitated";
+for(const [list,label,why] of [[syn,"Synonym","means the same as"],[ant,"Antonym","is the opposite of"]]){const p=list.split(" ").map(x=>x.split(":"));p.forEach(([a,b],i)=>{const w=[3,7,11].map(k=>p[(i+k)%p.length][1]);B.Verbal.push([label+" of "+a.toUpperCase(),b,...w,b+" "+why+" "+a+"."])})}
+B["General Information"].push(["Capital of the Philippines","Manila","Cebu City","Davao City","Baguio","Manila is the capital."]);
+B["General Information"].push(["The judicial power is headed by the","Supreme Court","Senate","Department of Justice","Ombudsman","The Supreme Court is the highest court."]);
+B["General Information"].push(["How many justices, including the Chief Justice, sit on the Supreme Court?","15","9","12","24","A Chief Justice and 14 Associate Justices."]);
+B["General Information"].push(["The term of a Philippine senator is","6 years","3 years","4 years","9 years","Six years."]);
+B["General Information"].push(["The national hero who founded the Katipunan","Andres Bonifacio","Jose Rizal","Emilio Jacinto","Antonio Luna","Founded in 1892."]);
+B["General Information"].push(["The largest ocean is the","Pacific","Atlantic","Indian","Arctic","The Pacific."]);
+B["General Information"].push(["The planet closest to the Sun","Mercury","Venus","Earth","Mars","Mercury."]);
+B["General Information"].push(["The chemical symbol of iron","Fe","Ir","In","F","From Latin ferrum."]);
+B["General Information"].push(["The organ that pumps blood","Heart","Liver","Lung","Kidney","The heart."]);
+B["General Information"].push(["The territorial sea under UNCLOS extends up to","12 nautical miles","24 nautical miles","200 nautical miles","3 nautical miles","12 nautical miles."]);
+B["General Information"].push(["The rear part of a ship is the","Stern","Bow","Port","Mast","The stern."]);
+B["General Information"].push(["Instrument that measures wind speed","Anemometer","Barometer","Hygrometer","Seismograph","Anemometer."]);
+{const d=new Set;B.Verbal=B.Verbal.filter(x=>!d.has(x[0])&&d.add(x[0]))}
+let seed=7,rnd=()=>(seed=(seed*48271)%2147483647)/2147483647;
+const R=(a,b)=>a+rnd()*(b-a+1)|0;
+function num(q,c,why){const w=new Set,d=Math.max(1,Math.round(c*.1));while(w.size<3){const v=c+R(-4,4)*(rnd()<.5?1:d);if(v>0&&v!==c)w.add(v)}return[q,String(c),...[...w].map(String),why]}
+const G={"Numerical":[
+()=>{const p=R(1,18)*5,n=R(2,30)*20;return num(`What is ${p}% of ${n}?`,p*n/100,`${p/100} × ${n}`)},
+()=>{const v=R(12,60),t=R(2,8);return num(`A boat travels ${v*t} km in ${t} hours. What is its speed in km/h?`,v,`${v*t} ÷ ${t}`)},
+()=>{const a=R(2,9),x=R(2,25),b=R(1,30);return num(`Solve for x: ${a}x + ${b} = ${a*x+b}`,x,`${a}x = ${a*x}`)},
+()=>{const m=R(15,60),d=R(2,9),x=[m-d,m,m+d*2,m-d];return num(`Average of ${x.join(', ')}, and ${m+d}?`,m,'Add the five numbers, then divide by 5.')},
+()=>{const p=R(4,40)*100,d=R(1,12)*5;return num(`A ₱${p} item is discounted ${d}%. New price in pesos?`,p*(100-d)/100,`${p} × ${(100-d)/100}`)},
+()=>{const l=R(6,40),w=R(3,25);return num(`Perimeter of a ${l} m by ${w} m rectangle, in meters?`,2*(l+w),`2 × (${l} + ${w})`)}],
+"Logical Reasoning":[
+()=>{const a=R(1,30),d=R(3,12);return num(`${[0,1,2,3,4].map(k=>a+k*d).join(', ')}, ___`,a+5*d,`Add ${d} each time.`)},
+()=>{const a=R(2,9),m=R(2,3);return num(`${[0,1,2,3].map(k=>a*m**k).join(', ')}, ___`,a*m**4,`Multiply by ${m}.`)},
+()=>{let v=R(1,20);const s=R(2,6),x=[v];for(let k=0;k<5;k++)x.push(v+=s+k);const c=x.pop();return num(`${x.join(', ')}, ___`,c,'The difference grows by 1 each step.')},
+()=>{const n=mix(['Ana','Ben','Carl','Dina','Eli','Faye'],rnd).slice(0,3),f=rnd()<.5;return[`${n[0]} is faster than ${n[1]}. ${n[1]} is faster than ${n[2]}. Who is the ${f?'fastest':'slowest'}?`,n[f?0:2],n[f?2:0],n[1],'Cannot tell',n.join(' > ')]},
+()=>{const w=mix(['SEA','MAP','SHIP','PORT','WAVE','BOAT','SAIL','REEF','TIDE','DECK'],rnd)[0],c=k=>[...w].map(h=>String.fromCharCode((h.charCodeAt(0)-65+k+26)%26+65)).join(''),k=R(1,4);return[`If each letter moves ${k} step(s) forward, ${w} becomes`,c(k),c(k+1),c(-k),c(k+2),`Shift every letter by ${k}.`]}]};
+let H={};
+function seen(){try{return{...JSON.parse(localStorage.getItem('pcgseen')),...H}}catch(e){return H}}
+function pick(sub,n){const h=seen(),keys=sub=='all'?mix(Object.keys(B)):[sub],pool={},out=[],used=new Set;
+for(const k of keys)pool[k]=mix(B[k]).sort((a,b)=>(h[a[0]]||0)-(h[b[0]]||0));
+for(let j=0;out.length<n&&j<n*20;j++){const k=keys[j%keys.length];let x;
+x=pool[k].shift();
+if(x&&!used.has(x[0])){used.add(x[0]);out.push({k,x})}}
+const t=Date.now();out.forEach(o=>h[o.x[0]]=t);H=h;try{localStorage.setItem('pcgseen',JSON.stringify(h))}catch(e){}
+return mix(out)}
+const syn2="adept:skilled benevolent:kind concise:succinct diminish:lessen eager:keen famine:starvation genuine:authentic hinder:obstruct idle:inactive jovial:cheerful lucid:clear meager:scanty novice:beginner obsolete:outdated robust:sturdy serene:peaceful tedious:boring unite:combine verify:confirm wary:suspicious yield:surrender zeal:enthusiasm adhere:stick allocate:assign bewilder:confuse coerce:force deceive:mislead elated:overjoyed fragile:delicate gloomy:dismal haughty:snobbish immense:vast juvenile:youthful lament:mourn mimic:imitate notorious:infamous opulent:luxurious placid:unruffled ponder:contemplate quell:suppress refute:disprove scrutinize:examine solitary:lonely thrive:flourish tangible:touchable urge:encourage vague:unclear wrath:fury absurd:ridiculous banish:exile calamity:disaster docile:obedient endorse:support futile:useless gratitude:thankfulness impartial:unbiased lenient:merciful malice:spite nimble:agile ominous:threatening prompt:punctual resilient:hardy shrewd:astute trivial:unimportant",ant2="agree:disagree above:below early:late full:empty heavy:light wide:narrow sharp:blunt rough:smooth noisy:quiet wet:dry tall:short thick:thin strict:lenient wise:foolish rich:poor borrow:lend buy:sell create:destroy attack:defend gain:loss friend:foe success:failure presence:absence arrival:departure entrance:exit internal:external superior:inferior natural:artificial public:private simple:complex active:passive visible:hidden ancestor:descendant bold:timid cheap:expensive clumsy:graceful dense:sparse diligent:lazy fertile:barren frequent:seldom giant:dwarf harmony:discord innocence:guilt knowledge:ignorance liberty:captivity loyal:treacherous mature:childish obey:defy polite:rude profit:deficit safe:dangerous scatter:gather separate:join vertical:horizontal voluntary:compulsory wax:wane zenith:nadir unite:divide appear:vanish begin:finish forget:remember freeze:melt inhale:exhale lengthen:shorten open:shut push:pull raise:lower sink:float",T={"What is the capital of %s?": "Japan:Tokyo China:Beijing South_Korea:Seoul Thailand:Bangkok Vietnam:Hanoi Malaysia:Kuala_Lumpur Indonesia:Jakarta Cambodia:Phnom_Penh Laos:Vientiane India:New_Delhi Pakistan:Islamabad Bangladesh:Dhaka Nepal:Kathmandu Mongolia:Ulaanbaatar Iran:Tehran Iraq:Baghdad Saudi_Arabia:Riyadh Qatar:Doha Jordan:Amman Lebanon:Beirut Egypt:Cairo Kenya:Nairobi Ethiopia:Addis_Ababa Ghana:Accra Morocco:Rabat Peru:Lima Chile:Santiago Argentina:Buenos_Aires Colombia:Bogota Cuba:Havana Mexico:Mexico_City Canada:Ottawa Australia:Canberra New_Zealand:Wellington France:Paris Germany:Berlin Italy:Rome Spain:Madrid Portugal:Lisbon Greece:Athens Norway:Oslo Sweden:Stockholm Finland:Helsinki Denmark:Copenhagen Poland:Warsaw Austria:Vienna Hungary:Budapest Ireland:Dublin Belgium:Brussels Russia:Moscow", "What is the chemical symbol of %s?": "hydrogen:H helium:He lithium:Li carbon:C nitrogen:N oxygen:O fluorine:F neon:Ne sodium:Na magnesium:Mg aluminum:Al silicon:Si phosphorus:P sulfur:S chlorine:Cl argon:Ar potassium:K calcium:Ca titanium:Ti chromium:Cr manganese:Mn cobalt:Co nickel:Ni copper:Cu zinc:Zn arsenic:As bromine:Br silver:Ag tin:Sn iodine:I barium:Ba platinum:Pt gold:Au mercury:Hg lead:Pb uranium:U", "What is the capital of the province of %s?": "Ilocos_Norte:Laoag Ilocos_Sur:Vigan La_Union:San_Fernando Cagayan:Tuguegarao Isabela:Ilagan Benguet:La_Trinidad Bataan:Balanga Bulacan:Malolos Zambales:Iba Batangas:Batangas_City Laguna:Santa_Cruz Quezon:Lucena Rizal:Antipolo Albay:Legazpi Camarines_Sur:Pili Sorsogon:Sorsogon_City Aklan:Kalibo Antique:San_Jose_de_Buenavista Capiz:Roxas_City Bohol:Tagbilaran Leyte:Tacloban Negros_Occidental:Bacolod Negros_Oriental:Dumaguete Palawan:Puerto_Princesa Bukidnon:Malaybalay Misamis_Oriental:Cagayan_de_Oro Davao_del_Sur:Digos South_Cotabato:Koronadal Surigao_del_Norte:Surigao_City Agusan_del_Norte:Cabadbaran", "What is the currency of %s?": "Japan:Yen Thailand:Baht Vietnam:Dong Malaysia:Ringgit Indonesia:Rupiah South_Korea:Won China:Yuan India:Rupee_(INR) United_Kingdom:Pound_sterling Cambodia:Riel Laos:Kip Myanmar:Kyat Russia:Ruble Switzerland:Franc Brazil:Real South_Africa:Rand Israel:Shekel Turkey:Lira Poland:Zloty Bangladesh:Taka"};
+const pairs=t=>t.split(" ").map(x=>x.split(":").map(w=>w.replaceAll("_"," ")));
+function addPairs(k,list,ask,why){const p=pairs(list);p.forEach(([a,b],i)=>{const w=[];for(let j=7;w.length<3;j+=5){const v=p[(i+j)%p.length][1];if(v!==b&&!w.includes(v))w.push(v)}B[k].push([ask(a),b,...w,why(a,b)])})}
+addPairs("Verbal",syn2,a=>"Synonym of "+a.toUpperCase(),(a,b)=>b+" means the same as "+a+".");
+addPairs("Verbal",ant2,a=>"Antonym of "+a.toUpperCase(),(a,b)=>b+" is the opposite of "+a+".");
+for(const q in T)addPairs("General Information",T[q],a=>q.replace("%s",a),(a,b)=>a+": "+b+".");
+{const p=pairs(T["What is the chemical symbol of %s?"]).slice(0,28);p.forEach(([n,y],i)=>B["General Information"].push(["Which element has the symbol "+y+"?",n,...[5,11,17].map(j=>p[(i+j)%28][0]),y+" is "+n+"."]))}
+{const d=new Set;B.Verbal=B.Verbal.filter(x=>!d.has(x[0])&&d.add(x[0]))}
+const idioms="break_the_ice:start_a_conversation piece_of_cake:very_easy hit_the_books:study_hard under_the_weather:feeling_sick spill_the_beans:reveal_a_secret cost_an_arm_and_a_leg:be_very_expensive call_it_a_day:stop_working let_the_cat_out_of_the_bag:disclose_by_mistake burn_the_midnight_oil:work_late_into_the_night on_cloud_nine:extremely_happy beat_around_the_bush:avoid_the_main_point bite_the_bullet:endure_something_unpleasant a_blessing_in_disguise:good_that_first_seemed_bad cry_over_spilt_milk:regret_what_cannot_be_undone the_last_straw:the_final_annoyance in_hot_water:in_trouble see_eye_to_eye:agree pull_someone's_leg:joke_with_someone sit_on_the_fence:stay_undecided hit_the_nail_on_the_head:be_exactly_right cut_corners:do_something_cheaply_or_carelessly get_cold_feet:become_nervous_and_back_out keep_an_eye_on:watch_carefully face_the_music:accept_the_consequences once_in_a_while:occasionally by_heart:from_memory in_the_nick_of_time:just_before_it_is_too_late add_fuel_to_the_fire:make_a_problem_worse rain_cats_and_dogs:rain_heavily turn_a_blind_eye:deliberately_ignore",sci="the_study_of_living_things:Biology the_study_of_weather:Meteorology the_study_of_earthquakes:Seismology the_study_of_oceans:Oceanography the_study_of_stars_and_planets:Astronomy the_study_of_rocks:Geology the_study_of_fish:Ichthyology the_study_of_birds:Ornithology the_study_of_insects:Entomology the_study_of_plants:Botany the_unit_of_force:Newton the_unit_of_energy:Joule the_unit_of_power:Watt the_unit_of_electric_current:Ampere the_unit_of_resistance:Ohm the_unit_of_frequency:Hertz the_unit_of_pressure:Pascal the_unit_of_voltage:Volt the_powerhouse_of_the_cell:Mitochondrion the_largest_organ_of_the_human_body:Skin the_red_blood_protein_that_carries_oxygen:Hemoglobin the_gas_most_abundant_in_air:Nitrogen the_change_from_liquid_to_gas:Evaporation the_change_from_gas_to_liquid:Condensation the_change_from_solid_directly_to_gas:Sublimation the_largest_planet:Jupiter the_planet_known_for_its_rings:Saturn the_Red_Planet:Mars",con="National_Territory:Article_I Declaration_of_Principles:Article_II Bill_of_Rights:Article_III Citizenship:Article_IV Suffrage:Article_V Legislative_Department:Article_VI Executive_Department:Article_VII Judicial_Department:Article_VIII Constitutional_Commissions:Article_IX Local_Government:Article_X Accountability_of_Public_Officers:Article_XI National_Economy_and_Patrimony:Article_XII Social_Justice_and_Human_Rights:Article_XIII Education,_Science_and_Technology:Article_XIV The_Family:Article_XV General_Provisions:Article_XVI Amendments_or_Revisions:Article_XVII Transitory_Provisions:Article_XVIII";
+const rev=t=>t.split(" ").map(x=>x.split(":").reverse().join(":")).join(" ");
+addPairs("Verbal",idioms,a=>`What does the idiom "${a}" mean?`,(a,b)=>`"${a}" means ${b}.`);
+addPairs("Verbal",rev(idioms),a=>`Which idiom means "${a}"?`,(a,b)=>`"${b}" means ${a}.`);
+addPairs("Verbal",rev(syn2),a=>"Which word is closest in meaning to "+a.toUpperCase()+"?",(a,b)=>b+" means the same as "+a+".");
+addPairs("Verbal",rev(ant2),a=>"Which word is the opposite of "+a.toUpperCase()+"?",(a,b)=>b+" is the opposite of "+a+".");
+addPairs("General Information",sci,a=>"What is "+a+"?",(a,b)=>b+" is "+a+".");
+addPairs("General Information",rev(sci),a=>"Which description fits: "+a+"?",(a,b)=>a+" is "+b+".");
+addPairs("General Information",con,a=>"In the 1987 Constitution, which Article covers "+a+"?",(a,b)=>a+" is in "+b+".");
+addPairs("General Information",rev(con),a=>"What does "+a+" of the 1987 Constitution cover?",(a,b)=>a+" covers "+b+".");
+for(const q in T){if(q.includes("symbol"))continue;const what=q.includes("province")?"Which province has the capital ":q.includes("currency")?"Which country uses the currency ":"Which country has the capital ";addPairs("General Information",rev(T[q]),a=>what+a+"?",(a,b)=>b+": "+a+".")}
+G["Numerical"].push(
+()=>{const b=R(4,30),h=R(2,15)*2;return num(`Area of a triangle with base ${b} cm and height ${h} cm, in cm²?`,b*h/2,`½ × ${b} × ${h}`)},
+()=>{const x=R(30,80),y=R(30,80);return num(`Two angles of a triangle are ${x}° and ${y}°. The third angle in degrees?`,180-x-y,`180 − ${x} − ${y}`)},
+()=>{const a=R(10,60),d=R(2,30);return num(`The sum of two numbers is ${2*a+d} and their difference is ${d}. What is the larger number?`,a+d,`(${2*a+d} + ${d}) ÷ 2`)},
+()=>{const p=R(2,40)*1000,r=R(2,12),t=R(2,5);return num(`Simple interest on ₱${p} at ${r}% per year for ${t} years, in pesos?`,p*r*t/100,`${p} × ${r/100} × ${t}`)});
+const verbs="begin:begun break:broken bring:brought build:built buy:bought catch:caught choose:chosen drink:drunk drive:driven eat:eaten fall:fallen fly:flown forget:forgotten freeze:frozen give:given go:gone grow:grown hide:hidden know:known lie_(recline):lain ride:ridden ring:rung rise:risen see:seen shake:shaken sing:sung sink:sunk speak:spoken steal:stolen swim:swum swear:sworn take:taken tear:torn throw:thrown wear:worn write:written teach:taught think:thought fight:fought seek:sought",young="dog:puppy cat:kitten cow:calf horse:foal sheep:lamb goat:kid pig:piglet frog:tadpole deer:fawn lion:cub duck:duckling goose:gosling swan:cygnet eagle:eaglet kangaroo:joey butterfly:caterpillar owl:owlet hen:chick",plur="child:children mouse:mice goose:geese tooth:teeth criterion:criteria phenomenon:phenomena cactus:cacti analysis:analyses crisis:crises datum:data knife:knives leaf:leaves ox:oxen man:men foot:feet thesis:theses",caps="Afghanistan:Kabul Algeria:Algiers Angola:Luanda Belarus:Minsk Bhutan:Thimphu Brunei:Bandar_Seri_Begawan Bulgaria:Sofia Croatia:Zagreb Czechia:Prague Ecuador:Quito Estonia:Tallinn Fiji:Suva Iceland:Reykjavik Jamaica:Kingston Latvia:Riga Lithuania:Vilnius Maldives:Male Nigeria:Abuja Oman:Muscat Panama:Panama_City Paraguay:Asuncion Romania:Bucharest Senegal:Dakar Serbia:Belgrade Slovakia:Bratislava Slovenia:Ljubljana Somalia:Mogadishu Sudan:Khartoum Syria:Damascus Uganda:Kampala Ukraine:Kyiv Uruguay:Montevideo Uzbekistan:Tashkent Venezuela:Caracas Zambia:Lusaka Zimbabwe:Harare Tunisia:Tunis Papua_New_Guinea:Port_Moresby Timor-Leste:Dili United_Kingdom:London",inv="telephone:Alexander_Graham_Bell theory_of_relativity:Albert_Einstein laws_of_motion:Isaac_Newton penicillin:Alexander_Fleming theory_of_natural_selection:Charles_Darwin World_Wide_Web:Tim_Berners-Lee dynamite:Alfred_Nobel phonograph:Thomas_Edison printing_press_with_movable_type_in_Europe:Johannes_Gutenberg periodic_table:Dmitri_Mendeleev smallpox_vaccine:Edward_Jenner polio_injection_vaccine:Jonas_Salk";
+addPairs("Verbal",verbs,a=>`Past participle of "${a}"`,(a,b)=>`The past participle of ${a} is ${b}.`);
+addPairs("Verbal",young,a=>`A young ${a} is called a ___`,(a,b)=>`A young ${a} is a ${b}.`);
+addPairs("Verbal",rev(young),a=>`A ${a} is the young of which animal?`,(a,b)=>`A ${a} is a young ${b}.`);
+addPairs("Verbal",plur,a=>`Plural of "${a}"`,(a,b)=>`The plural of ${a} is ${b}.`);
+addPairs("Verbal",rev(plur),a=>`Singular of "${a}"`,(a,b)=>`The singular of ${a} is ${b}.`);
+addPairs("General Information",caps,a=>`What is the capital of ${a}?`,(a,b)=>a+": "+b+".");
+addPairs("General Information",rev(caps),a=>`Which country has the capital ${a}?`,(a,b)=>b+": "+a+".");
+addPairs("General Information",inv,a=>`Who is credited with the ${a}?`,(a,b)=>b+": "+a+".");
+addPairs("General Information",rev(inv),a=>`${a} is best credited with which of these?`,(a,b)=>a+": "+b+".");
+addPairs("General Information","vitamin_C:Scurvy vitamin_D:Rickets vitamin_A:Night_blindness vitamin_B1:Beriberi iodine:Goiter iron:Anemia vitamin_K:Poor_blood_clotting vitamin_B3:Pellagra",x=>`A lack of ${x} is most associated with`,(x,y)=>`Lack of ${x}: ${y}.`);
+for(const k in G){const d=new Set(B[k].map(x=>x[0]));for(let j=0;B[k].length<500&&j<40000;j++){const x=G[k][j%G[k].length]();if(!d.has(x[0])){d.add(x[0]);B[k].push(x)}}}
+B["Abstract Reasoning"]=[];
+{const code=f=>f.join(","),seenQ=new Set;
+while(B["Abstract Reasoning"].length<500){
+const v=mix([0,1,2,3],rnd).slice(0,R(2,3)),start=[R(3,4),R(1,3),R(0,7)*45,R(0,2)],rs=[45,90,135,-45,-90][R(0,4)],fs=R(1,2);
+if(!v.includes(1))start[1]=R(1,4);else start[1]=1;
+if(!v.includes(0))start[0]=R(3,8);
+const at=t=>[start[0]+(v.includes(0)?t:0),start[1]+(v.includes(1)?t:0),(start[2]+(v.includes(2)?rs*t:0)+1440)%360,(start[3]+(v.includes(3)?fs*t:0))%3];
+const q="§"+[0,1,2,3].map(t=>code(at(t))).join("|");if(seenQ.has(q))continue;seenQ.add(q);
+const c=at(4),w=new Set;
+while(w.size<3){const x=[...c],k=w.size<v.length?v[w.size]:R(0,3);
+if(k==0)x[0]=x[0]>3&&rnd()<.5?x[0]-1:x[0]<8?x[0]+1:x[0]-1;
+if(k==1)x[1]=x[1]>1&&rnd()<.5?x[1]-1:x[1]<5?x[1]+1:x[1]-1;
+if(k==2)x[2]=(x[2]+[90,180,270][R(0,2)])%360;
+if(k==3)x[3]=(x[3]+R(1,2))%3;
+w.add("§"+code(x))}
+const why=[v.includes(0)&&"the shape gains one side",v.includes(1)&&"one more shape is added",v.includes(2)&&`the pointer turns ${Math.abs(rs)}° ${rs>0?"clockwise":"counterclockwise"}`,v.includes(3)&&"the shading follows a repeating cycle"].filter(Boolean).join("; ");
+B["Abstract Reasoning"].push([q,"§"+code(c),...w,"Each step: "+why+"."])}}
+function fig(code){const [n,m,r,f]=code.split(",").map(Number),pt=(a,d)=>[30+d*Math.sin(a),30-d*Math.cos(a)].map(z=>z.toFixed(1)).join(",");
+const poly=[...Array(n).keys()].map(k=>pt(k*2*Math.PI/n,19)).join(" "),a=r*Math.PI/180;
+let h=`<svg viewBox="0 0 60 70" width="58" height="68" role="img" aria-label="${n} sides, ${m} dots, pointer ${r} degrees, ${["empty","solid","light"][f]}" style="border:1px solid var(--line);vertical-align:middle;margin:2px"><polygon points="${poly}" fill="${f?"currentColor":"none"}" fill-opacity="${f==2?.3:1}" stroke="currentColor" stroke-width="2"/><line x1="30" y1="30" x2="${pt(a,27).replace(",",'" y2="')}" stroke="var(--hot)" stroke-width="3"/><circle cx="${pt(a,27).replace(",",'" cy="')}" r="3.5" fill="var(--hot)"/>`;
+for(let k=0;k<m;k++)h+=`<circle cx="${30+(k-(m-1)/2)*10}" cy="63" r="3.5" fill="currentColor"/>`;
+return h+"</svg>"}
+function put(e,t){t=String(t);const i=t.indexOf("§");if(i<0){e.append(t);return e}
+e.append(t.slice(0,i));const parts=t.slice(i+1).split("|");const box=document.createElement("span");box.innerHTML=parts.map(fig).join("")+(parts.length>1?" <b>?</b>":"");e.append(box);return e}
+for(const k in B)B[k]=B[k].slice(0,500);
+const app=document.getElementById('app');
+let Q,i,ans,tick,end,per,mode;
+function el(t,txt,c){const e=document.createElement(t);if(txt!=null)put(e,txt);if(c)e.className=c;return e}
+function best(){try{return localStorage.getItem('pcgbest')}catch(e){return null}}
+function home(){clearInterval(tick);
+app.innerHTML=`<div class="card"><label>Subject<select id="s"><option value="all">Full mock (all subjects)</option></select></label>
+<label>Number of questions<select id="n"><option>10</option><option selected>20</option><option value="50">50</option><option>100</option><option>200</option><option>500</option></select></label>
+<label>Time pressure<select id="m"><option value="q45">45 seconds per question</option><option value="q25">25 seconds per question (hard)</option><option value="q15">15 seconds per question (extreme)</option><option value="t">Whole exam clock, 40 seconds per item, can skip</option></select></label>
+<button class="go" id="start">Start practice</button><p><small id="b"></small></p><p><small>Unofficial reviewer. These are original practice questions, not actual PCGSAT items, and the timings are practice settings.</small></p></div>`;
+for(const k in B){const o=el('option',k);o.value=k;s.append(o)}
+if(best())b.textContent='Last score on this device: '+best();
+start.onclick=()=>{Q=pick(s.value,+n.value).map(o=>({...o,o:mix(o.x.slice(1,5))}));ans=[];i=0;mode=m.value;per=mode=='t'?40*Q.length:+mode.slice(1);end=Date.now()+per*1000;show(true)}}
+function show(reset){clearInterval(tick);if(i>=Q.length)return done();
+if(reset&&mode!='t')end=Date.now()+per*1000;
+const q=Q[i],c=el('div',null,'card'),r=el('div',null,'row'),t=el('b'),bar=el('div',null,'bar'),f=el('i');bar.append(f);
+r.append(el('span',`Question ${i+1} of ${Q.length} · ${q.k}`),t);c.append(r,bar,el('p',(q.x[0][0]=='§'?'Which figure comes next?\n':'')+q.x[0],'q'));
+q.o.forEach((v,k)=>{const x=el('button','ABCD'[k]+'.  '+v,'opt');if(ans[i]===v)x.style.borderColor='var(--acc)',x.style.borderWidth='3px';x.onclick=()=>{ans[i]=v;next()};c.append(x)});
+const nav=el('p',null,'row'),sk=el('button','Skip'),quit=el('button','Finish now');sk.onclick=next;quit.onclick=done;nav.append(sk,quit);c.append(nav);app.replaceChildren(c);
+const run=()=>{const left=Math.max(0,(end-Date.now())/1000),s=Math.ceil(left);t.textContent=`${s/60|0}:${String(s%60).padStart(2,'0')}`;f.style.width=left/per*100+'%';bar.className='bar'+(left/per<.3?' low':'');if(!left){mode=='t'?done():next()}};
+tick=setInterval(run,200);run()}
+function next(){i++;if(mode=='t'&&i>=Q.length){const u=Q.findIndex((_,k)=>ans[k]==null);if(u>=0&&!Q.looped){Q.looped=1;i=u}}
+if(mode=='t'&&Q.looped)while(i<Q.length&&ans[i]!=null)i++;show(true)}
+function done(){clearInterval(tick);const n=Q.filter((q,k)=>ans[k]===q.x[1]).length,sc=`${n}/${Q.length} (${Math.round(n/Q.length*100)}%)`;
+try{localStorage.setItem('pcgbest',sc)}catch(e){}
+const c=el('div',null,'card');c.append(el('h2','Score: '+sc));
+const by={};Q.forEach((q,k)=>{by[q.k]=by[q.k]||[0,0];by[q.k][1]++;if(ans[k]===q.x[1])by[q.k][0]++});
+for(const k in by)c.append(el('div',`${k}: ${by[k][0]} of ${by[k][1]}`));
+const a=el('button','Practice again','go');a.onclick=home;const p=el('p');p.append(a);c.append(p);app.replaceChildren(c);
+Q.forEach((q,k)=>{const d=el('div',null,'card'),ok=ans[k]===q.x[1];d.append(el('p',(q.x[0][0]=='§'?'Which figure comes next?\n':'')+q.x[0],'q'),el('div',(ok?'✓ Your answer: ':'✗ Your answer: ')+(ans[k]??'none'),ok?'ok':'no'),el('div','Correct: '+q.x[1]),el('small',q.x[5]));app.append(d)})}
+home();
+</script>
+</body></html>
