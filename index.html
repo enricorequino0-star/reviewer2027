@@ -426,10 +426,21 @@ const seg=el('div',null,'seg');seg.setAttribute('role','tablist');
 const grid=items=>{const c=el('div',null,'card hub');items.forEach(([t,f,cl])=>c.append(btn(t,f,cl||'opt')));return c};
 const panes=[[setup,grid([[done?'Daily challenge: done today ✓':'Daily challenge: 20 questions',()=>begin(pick('all',20),true),'go'],['🎯 Smart review',smart],['📝 Full exam simulation',simulation]])],
 [grid([[`🔁 My mistakes (${get('xmiss',[]).length})`,()=>saved('My mistakes','xmiss','No mistakes saved yet.')],[`★ Bookmarks (${get('xmarks',[]).length})`,()=>saved('Bookmarks','xmarks','No bookmarks yet. Tap the star during a quiz.')],['🃏 Flashcards',flashcards],['📚 Study notes',notes],['📈 Progress',progress],['🎖️ Agencies',agencies]])],
-[grid([['📅 Exam countdown',countdown],['⏱️ Training timer',timer],['💪 BMI and training log',fitness],['💾 Backup and restore',backup],['⚙️ Settings',settings],['🧠 Neuro reviewer',neuro]])]];
+[grid([['🏃 Training plan',plan],['🎤 Final deliberation',deliberation],['📅 Exam countdown',countdown],['⏱️ Training timer',timer],['💪 BMI and training log',fitness],['💾 Backup and restore',backup],['⚙️ Settings',settings],['🧠 Neuro reviewer',neuro]])]];
 const tabs=['Practice','Review','Tools'].map((t,j)=>{const b=el('button',t);b.type='button';b.setAttribute('role','tab');b.onclick=()=>choose(j);seg.append(b);return b});
 function choose(j){TAB=j;tabs.forEach((b,k)=>b.setAttribute('aria-selected',k==j));panes.forEach((p,k)=>p.forEach(e=>e.hidden=k!=j))}
 app.append(top,seg,...panes.flat());choose(TAB)}
+
+function guide(title,intro,groups,...extra){const c=sub(title,el('p',intro));groups.forEach(([h,list])=>{c.append(el('h3',h));const u=el('ul');list.forEach(t=>u.append(el('li',t)));c.append(u)});c.append(...extra)}
+function plan(){guide('Training plan','A general 4-week beginner plan. It is not an official PCG or agency standard, so confirm the events and passing scores with the recruitment office.',[
+['Weekly schedule',['Monday: jog or brisk walk, 20 to 30 minutes','Tuesday: 3 sets of push-ups, sit-ups and squats, plus plank','Wednesday: rest, or easy walk and stretching','Thursday: 1 minute run and 2 minutes walk, 6 rounds','Friday: repeat the strength sets','Saturday: longer jog at a comfortable pace','Sunday: rest']],
+['How to progress',['Stop each set while you could still do 2 or 3 more reps, with good form.','Increase a little each week.','Warm up first and drink enough water.']],
+['Safety',['Stop and see a doctor if you feel chest pain, dizziness, difficulty breathing or severe joint pain.','Get checked first if you have a medical condition.','Practice swimming only with a lifeguard or a capable companion.']]],btn('Open training timer',timer,'go'),btn('Open training log',fitness))}
+function deliberation(){guide('Final deliberation','General preparation for a panel interview. Follow the official instructions you receive.',[
+['Before the day',['Arrange your documents and bring copies.','Get a neat haircut, dress as instructed and arrive early.','Know the mandate and duties of the agency.']],
+['In front of the panel',['Stand straight, greet "Good morning, Sir/Ma\'am", and wait to be offered a seat.','Answer briefly, clearly and truthfully. If you do not know, say so politely.','Look at the person asking and stay calm under pressure.']],
+['Reminder',['Do not pay anyone who promises to get you in. Report it through official channels.']]],btn('Practice panel questions',()=>panel(mix(['Introduce yourself.','Why do you want to join this agency?','Why should we choose you?','What will you do if you are assigned far from your family?','What will you do if you are not selected?']),0),'go'))}
+function panel(l,j){const c=sub('Panel practice',el('small',`Question ${j+1} of ${l.length}`),el('p',l[j],'q'),el('p','Answer out loud. You have 90 seconds.'));clock(c,90);c.append(btn(j+1<l.length?'Next question':'Finish',()=>j+1<l.length?panel(l,j+1):deliberation(),'go'))}
 
 home();
 </script>
