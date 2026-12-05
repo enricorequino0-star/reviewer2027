@@ -235,24 +235,25 @@ app.innerHTML=`<div class="card"><label>Subject<select id="s"><option value="all
 app.firstElementChild.append(btn('Agency Reviewers →',agencies),btn('Neuro Reviewer →',neuro));
 for(const k in B){const o=el('option',k);o.value=k;s.append(o)}
 if(best())b.textContent='Last score on this device: '+best();
+hub();
 start.onclick=()=>{Q=pick(s.value,+n.value).map(o=>({...o,o:mix(o.x.slice(1,5))}));ans=[];i=0;mode=m.value;per=mode=='t'?40*Q.length:mode=='none'?1:+mode.slice(1);end=Date.now()+per*1000;show(true)}}
 function show(reset){clearInterval(tick);document.querySelector('.hero').classList.add('mini');if(reset&&i%5==0)look(false);if(i>=Q.length)return done();
 if(reset&&mode!='t')end=Date.now()+per*1000;
 const q=Q[i],c=el('div',null,'card');c.id='quizcard';const r=el('div',null,'row'),t=el('b'),bar=el('div',null,'bar'),f=el('i');bar.append(f);
 r.append(el('span',`Question ${i+1} of ${Q.length} · ${q.k}`),t);c.append(r,bar,el('p',(q.x[0][0]=='§'?'Which figure comes next?\n':'')+q.x[0],'q'));
 q.o.forEach((v,k)=>{const x=el('button','ABCD'[k]+'.  '+v,'opt');if(ans[i]===v)x.style.borderColor='var(--acc)',x.style.borderWidth='3px';x.onclick=()=>{ans[i]=v;CFG.feedback=='on'?reveal(c,q,i):next()};c.append(x)});
-const nav=el('p',null,'row nav'),sk=el('button','Skip'),quit=el('button','Finish now');sk.onclick=next;quit.onclick=done;const ps=el('button','Pause');ps.onclick=pause;nav.append(sk,ps,quit);c.append(nav);app.replaceChildren(c);
+const nav=el('p',null,'row nav'),sk=el('button','Skip'),quit=el('button','Finish now');sk.onclick=next;quit.onclick=done;const ps=el('button','Pause');ps.onclick=pause;nav.append(sk,ps,quit,markBtn(q));c.append(nav);app.replaceChildren(c);
 let beeped=false;const run=()=>{if(mode=='none'){t.textContent='No timer';bar.hidden=true;return}const left=Math.max(0,(end-Date.now())/1000),s=Math.ceil(left);t.textContent=`${s/60|0}:${String(s%60).padStart(2,'0')}`;t.style.visibility=CFG.clock=='off'?'hidden':'';bar.hidden=CFG.clock=='off';if(s==5&&!beeped){beeped=true;beep()}f.style.width=left/per*100+'%';bar.className='bar'+(left/per<.3?' low':'');if(!left){mode=='t'?done():next()}};
 tick=setInterval(run,200);run()}
 function next(){i++;if(mode=='t'&&i>=Q.length){const u=Q.findIndex((_,k)=>ans[k]==null);if(u>=0&&!Q.looped){Q.looped=1;i=u}}
 if(mode=='t'&&Q.looped)while(i<Q.length&&ans[i]!=null)i++;show(true)}
-function done(){clearInterval(tick);const n=Q.filter((q,k)=>ans[k]===q.x[1]).length,sc=`${n}/${Q.length} (${Math.round(n/Q.length*100)}%)`;
+function done(){clearInterval(tick);record();const n=Q.filter((q,k)=>ans[k]===q.x[1]).length,sc=`${n}/${Q.length} (${Math.round(n/Q.length*100)}%)`;
 try{localStorage.setItem('pcgbest',sc)}catch(e){}
 const c=el('div',null,'card');c.append(el('h2','Score: '+sc));look(true);c.append(el('p',n/Q.length>=.8?'Excellent! We salute your hard work. 🫡':n/Q.length>=.5?'Good fight! Review your mistakes and try again. 💪':'Do not give up. Read the explanations, then take it again. You can do it! ⚓','q'));
 const by={};Q.forEach((q,k)=>{by[q.k]=by[q.k]||[0,0];by[q.k][1]++;if(ans[k]===q.x[1])by[q.k][0]++});
 for(const k in by)c.append(el('div',`${k}: ${by[k][0]} of ${by[k][1]}`));
 const a=el('button','Practice again','go');a.onclick=home;const p=el('p');p.append(a);c.append(p);app.replaceChildren(c);
-Q.forEach((q,k)=>{const d=el('div',null,'card'),ok=ans[k]===q.x[1];d.append(el('p',(q.x[0][0]=='§'?'Which figure comes next?\n':'')+q.x[0],'q'),el('div',(ok?'✓ Your answer: ':'✗ Your answer: ')+(ans[k]??'none'),ok?'ok':'no'),el('div','Correct: '+q.x[1]),el('small',q.x[5]));app.append(d)})}
+Q.forEach((q,k)=>{const d=el('div',null,'card'),ok=ans[k]===q.x[1];d.append(el('p',(q.x[0][0]=='§'?'Which figure comes next?\n':'')+q.x[0],'q'),el('div',(ok?'✓ Your answer: ':'✗ Your answer: ')+(ans[k]??'none'),ok?'ok':'no'),el('div','Correct: '+q.x[1]),el('small',q.x[5]),el('br'),markBtn(q));app.append(d)})}
 function page(title,...kids){clearInterval(tick);look(false);const c=el('div',null,'card'),b=el('button','← Back');b.onclick=title=='Neuro Reviewer'?home:neuro;c.append(b,el('h2',title),...kids);app.replaceChildren(c);scrollTo(0,0);return c}
 function btn(t,f,c){const b=el('button',t,c||'opt');b.onclick=f;return b}
 function clock(c,sec,after){const t=el('p',null,'q');c.append(t);const stop=Date.now()+sec*1000;clearInterval(tick);const run=()=>{const s=Math.max(0,Math.ceil((stop-Date.now())/1000));t.textContent=`Time: ${s/60|0}:${String(s%60).padStart(2,'0')}`;if(!s){clearInterval(tick);t.textContent='Time is up.';after&&after()}};tick=setInterval(run,200);run()}
@@ -292,13 +293,51 @@ const busy=()=>!!document.getElementById('quizcard');
 function settings(){const c=page('Settings');c.firstChild.onclick=home;
 [['theme','Theme',[['auto','Follow device'],['light','Light'],['dark','Night'],['sepia','Sepia (easy on the eyes)']]],['size','Text size',[['14','Small'],['16','Normal'],['19','Large'],['22','Extra large']]],['feedback','Show the answer after each question',[['off','Off (exam style)'],['on','On (study style)']]],['clock','Countdown display',[['on','Show'],['off','Hide (the time limit still applies)']]],['sound','Beep when 5 seconds are left',[['off','Off'],['on','On']]],['cheer','Motivational messages',[['on','Show'],['off','Hide']]]].forEach(([k,n,opts])=>{const l=el('label',n),m=el('select');m.id='cfg-'+k;opts.forEach(([v,t])=>{const o=el('option',t);o.value=v;m.append(o)});m.value=CFG[k];m.onchange=()=>{CFG[k]=m.value;save();if(k=='sound')beep()};l.append(m);c.append(l)});
 c.append(btn('Restore default settings',()=>{CFG={...DEF};save();settings()}));
-const w=btn('Reset question history and last score',()=>{if(w.dataset.sure){H={};try{localStorage.removeItem('pcgseen');localStorage.removeItem('pcgbest')}catch(e){}w.textContent='History cleared';w.disabled=true}else{w.dataset.sure=1;w.textContent='Tap again to confirm reset'}});c.append(w)}
+const w=btn('Reset question history and last score',()=>{if(w.dataset.sure){H={};try{localStorage.removeItem('pcgseen');localStorage.removeItem('pcgbest');['xmiss','xhist','xdays','xmarks'].forEach(k=>set(k,[]))}catch(e){}w.textContent='History cleared';w.disabled=true}else{w.dataset.sure=1;w.textContent='Tap again to confirm reset'}});c.append(w)}
 function pause(){const left=end-Date.now();clearInterval(tick);const c=el('div',null,'card');c.id='quizcard';c.append(el('h2','Paused'),el('p','Take a breath. The timer is stopped.'),btn('Resume',()=>{end=Date.now()+left;show(false)},'go'));app.replaceChildren(c)}
-function reveal(card,q,k){if(mode!='t')clearInterval(tick);card.querySelectorAll('button.opt').forEach((b,n)=>{b.disabled=true;const v=q.o[n];if(v===q.x[1]){b.style.border='3px solid var(--ok)';b.append(' ✓')}else if(v===ans[k]){b.style.border='3px solid var(--no)';b.append(' ✗')}});card.querySelector('.nav').remove();const r=el('p',ans[k]===q.x[1]?'Correct! ':'Not quite. ',ans[k]===q.x[1]?'ok':'no');put(r,q.x[5]);card.append(r,btn('Next',next,'go'))}
+function reveal(card,q,k){if(mode!='t')clearInterval(tick);card.querySelectorAll('button.opt').forEach((b,n)=>{b.disabled=true;const v=q.o[n];if(v===q.x[1]){b.style.border='3px solid var(--ok)';b.append(' ✓')}else if(v===ans[k]){b.style.border='3px solid var(--no)';b.append(' ✗')}});card.querySelector('.nav').remove();card.append(markBtn(q));const r=el('p',ans[k]===q.x[1]?'Correct! ':'Not quite. ',ans[k]===q.x[1]?'ok':'no');put(r,q.x[5]);card.append(r,btn('Next',next,'go'))}
 document.getElementById('night').onclick=()=>{CFG.theme=isDark()?'light':'dark';save()};
 document.getElementById('gear').onclick=()=>{if(!busy())settings()};
 document.addEventListener('keydown',e=>{if(!busy()||e.ctrlKey||e.metaKey||e.altKey)return;const n='abcd'.indexOf(e.key.toLowerCase()),m='1234'.indexOf(e.key),k=n>=0?n:m,b=k>=0&&document.querySelectorAll('#quizcard button.opt')[k];if(b)b.click()});
 apply();
+
+function load(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}}
+const MEM={};
+const get=(k,d)=>k in MEM?MEM[k]:(MEM[k]=load(k,d));
+function set(k,v){MEM[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+const day=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+function streak(){const days=get('xdays',[]),d=new Date();if(!days.includes(day(d)))d.setDate(d.getDate()-1);let n=0;while(days.includes(day(d))){n++;d.setDate(d.getDate()-1)}return n}
+function daysLeft(){const e=get('xexam','');if(!e)return null;return Math.round((new Date(e+'T00:00')-new Date(day()+'T00:00'))/864e5)}
+function begin(list,daily){look(false);Q=list.map(o=>({k:o.k,x:o.x,o:mix(o.x.slice(1,5))}));Q.daily=daily;ans=[];i=0;mode='q45';per=45;end=Date.now()+45000;show(true)}
+function record(){const miss=get('xmiss',[]),map=new Map(miss.map(o=>[o.x[0],o])),by={};let n=0,t=0;
+Q.forEach((q,k)=>{const a=ans[k];if(a==null&&k>=i)return;t++;const ok=a===q.x[1];by[q.k]=by[q.k]||[0,0];by[q.k][1]++;if(ok){n++;by[q.k][0]++;map.delete(q.x[0])}else map.set(q.x[0],{k:q.k,x:q.x})});
+if(!t)return;set('xmiss',[...map.values()].slice(-300));set('xhist',[...get('xhist',[]),{d:day(),n,t,by}].slice(-100));
+if(Q.daily&&t==Q.length)set('xdays',[...new Set([...get('xdays',[]),day()])].slice(-400))}
+const marked=q=>get('xmarks',[]).some(o=>o.x[0]===q.x[0]);
+function markBtn(q){const b=el('button',marked(q)?'★ Bookmarked':'☆ Bookmark');b.type='button';b.onclick=()=>{const l=get('xmarks',[]),on=marked(q);set('xmarks',on?l.filter(o=>o.x[0]!==q.x[0]):[...l,{k:q.k,x:q.x}]);b.textContent=on?'☆ Bookmark':'★ Bookmarked'};return b}
+function sub(title,...kids){const c=page(title,...kids);c.firstChild.onclick=home;return c}
+function saved(title,key,empty){const l=get(key,[]),c=sub(title,el('p',l.length?`${l.length} saved questions. ${key=='xmiss'?'A question leaves this list once you answer it correctly.':'Tap the star during a quiz or in the results to add or remove.'}`:empty));
+if(l.length){c.append(btn('Practice up to 20 now',()=>begin(mix(l).slice(0,20)),'go'));if(key=='xmarks')c.append(btn('Remove all bookmarks',function(){if(this.dataset.s){set(key,[]);saved(title,key,empty)}else{this.dataset.s=1;this.textContent='Tap again to remove all'}}))}}
+function progress(){const h=get('xhist',[]),c=sub('Progress',el('p',h.length?`Last ${h.length} takes. Current daily streak: ${streak()}.`:'No takes yet. Finish a quiz and your scores will appear here.'));if(!h.length)return;
+const by={};h.forEach(r=>{for(const k in r.by){by[k]=by[k]||[0,0];by[k][0]+=r.by[k][0];by[k][1]+=r.by[k][1]}});
+c.append(el('h3','Accuracy by subject (weakest first)'));Object.entries(by).sort((a,b)=>a[1][0]/a[1][1]-b[1][0]/b[1][1]).forEach(([k,[n,t]])=>{const bar=el('div',null,'bar'),f=el('i');f.style.width=n/t*100+'%';bar.append(f);c.append(el('div',`${k}: ${Math.round(n/t*100)}% (${n}/${t})`),bar)});
+c.append(el('h3','Recent scores'));h.slice(-15).reverse().forEach(r=>c.append(el('div',`${r.d}: ${r.n}/${r.t} (${Math.round(r.n/r.t*100)}%)`)))}
+function field(c,label,type,value){const l=el('label',label),n=el('input');n.type=type;n.id='f-'+label.replace(/\W+/g,'-');n.value=value||'';n.style.cssText='display:block;width:100%;box-sizing:border-box;font:inherit;padding:10px;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:6px';if(type=='number'){n.min=0;n.step='any'}l.append(n);c.append(l);return n}
+function countdown(){const c=sub('Exam countdown'),n=daysLeft();c.append(el('p',n==null?'Set your exam date.':n>0?`${n} day(s) to go.`:n==0?'Exam day is today. Good luck!':'That date has passed. Set a new one.','q'));const f=field(c,'Exam date','date',get('xexam',''));c.append(btn('Save date',()=>{set('xexam',f.value);countdown()},'go'))}
+const NOTES={"Math formulas":["Percentage: part = percent ÷ 100 × whole","Speed = distance ÷ time","Average = sum ÷ number of items","Simple interest = principal × rate × time","Rectangle: area = L × W, perimeter = 2(L + W)","Triangle: area = ½ × base × height; angles add to 180°","Circle: area = πr², circumference = 2πr","Order of operations: parentheses, exponents, × and ÷, + and −"],
+"Grammar rules":["'Each', 'every' and 'everyone' take singular verbs.","With 'neither/nor' and 'either/or', the verb agrees with the nearer subject.","Use the present perfect with 'since' and 'for' when the action continues.","In formal English, say 'If I were you'.","'Its' shows possession; 'it's' means 'it is' or 'it has'."],
+"Constitution":["1987 Constitution: Article II Principles, III Bill of Rights, VI Legislative, VII Executive, VIII Judicial.","Public office is a public trust.","Civilian authority is at all times supreme over the military."],
+"Agency facts":["PCG: attached to the DOTr; PCG Law of 2009 is RA 9993.","BFP and BJMP: under the DILG; created under RA 6975.","Fire Code of 2008: RA 9514. BFP Modernization Act: RA 11589.","AFP: National Defense Act of 1935.","Air Force became a separate service on July 1, 1947.","Verify with official sources before your exam."],
+"Seamanship":["Port is left, starboard is right, bow is front, stern is rear.","1 nautical mile = 1,852 m. 1 knot = 1 nautical mile per hour.","Night sidelights: port red, starboard green.","Mayday signals grave danger; Pan-pan signals urgency."]};
+function notes(){const c=sub('Study notes');for(const k in NOTES){const d=el('details'),u=el('ul');d.append(el('summary',k));d.style.margin='12px 0';NOTES[k].forEach(t=>u.append(el('li',t)));d.append(u);c.append(d)}}
+function fitness(){const c=sub('BMI and training log'),w=field(c,'Weight in kg','number'),h=field(c,'Height in cm','number'),out=el('p','','q');
+c.append(btn('Compute BMI',()=>{const m=h.value/100,b=w.value/(m*m);out.textContent=w.value>0&&h.value>0?`BMI: ${b.toFixed(1)} (${b<18.5?'below':b<25?'within':'above'} the WHO adult reference range of 18.5 to 24.9)`:'Enter both weight and height.'},'go'),out,el('p','BMI is only a rough screen. Each agency has its own medical and physical standards, so check them officially. Ask a doctor before starting hard training.'),el('h3','Training log'));
+const r=field(c,'Run (distance and time)','text'),p=field(c,'Push-ups','number'),u=field(c,'Sit-ups','number');
+c.append(btn('Save today’s training',()=>{if(!r.value&&!p.value&&!u.value)return;set('xfit',[...get('xfit',[]),{d:day(),r:r.value,p:p.value,u:u.value}].slice(-100));fitness()},'go'));
+get('xfit',[]).slice(-14).reverse().forEach(e=>c.append(el('div',`${e.d}: run ${e.r||'-'}, push-ups ${e.p||'-'}, sit-ups ${e.u||'-'}`)))}
+function hub(){const c=el('div',null,'card'),n=daysLeft(),done=get('xdays',[]).includes(day());
+c.append(el('p',`🔥 Streak: ${streak()} day(s)`+(n!=null&&n>=0?`  ·  📅 ${n} day(s) to exam`:''),'q'),btn(done?'Daily challenge: done today ✓ (play again)':'Daily challenge: 20 questions',()=>begin(pick('all',20),true),'go'),
+btn(`Review my mistakes (${get('xmiss',[]).length})`,()=>saved('My mistakes','xmiss','No mistakes saved yet.')),btn(`Bookmarks (${get('xmarks',[]).length})`,()=>saved('Bookmarks','xmarks','No bookmarks yet. Tap the star during a quiz.')),btn('Progress',progress),btn('Exam countdown',countdown),btn('Study notes',notes),btn('BMI and training log',fitness));app.append(c)}
 
 home();
 </script>
