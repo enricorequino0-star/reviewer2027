@@ -1,1 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14263d">
+  <meta name="description" content="Road to Uniform is an independent online practice reviewer. Prepare consistently and study at your own pace.">
+  <meta property="og:title" content="Road to Uniform">
+  <meta property="og:description" content="Train today. Serve tomorrow. Explore the independent online practice reviewer.">
+  <meta property="og:type" content="website">
+  <title>Road to Uniform — Train Today. Serve Tomorrow.</title>
+  <style>
+    :root {
+      --navy:#14263d; --navy-light:#203b59; --gold:#d9ad5b;
+      --ink:#1d2937; --muted:#687586; --line:#e6e9ee;
+      --bg:#f7f8fa; --white:#fff; --green:#26745a;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
+    a{color:inherit}
+    .container{width:min(1080px,calc(100% - 40px));margin:auto}
+    .topbar{background:var(--navy);color:#e9eef4;font-size:12px;letter-spacing:.04em}
+    .topbar .container{height:36px;display:flex;align-items:center;justify-content:space-between}
+    .topbar strong{color:#fff;font-weight:650}
+    header{background:var(--white);border-bottom:1px solid var(--line)}
+    nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:11px;text-decoration:none}
+    .brand-mark{width:39px;height:39px;border-radius:9px;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-size:12px;font-weight:900;letter-spacing:-.04em}
+    .brand-name{font-size:14px;font-weight:850;letter-spacing:.08em;color:var(--navy)}
+    .nav-link{font-size:13px;text-decoration:none;color:#566477;margin-left:24px}
+    .nav-link:hover{color:var(--navy)}
+    .nav-button{display:inline-flex;align-items:center;justify-content:center;padding:10px 15px;border-radius:7px;background:var(--navy);color:white;text-decoration:none;font-size:13px;font-weight:750;margin-left:24px}
+    .hero{background:var(--navy);color:white;padding:86px 0 88px;position:relative;overflow:hidden}
+    .hero:after{content:"";position:absolute;width:500px;height:500px;border:1px solid rgba(255,255,255,.08);border-radius:50%;right:-180px;top:-240px;box-shadow:0 0 0 55px rgba(255,255,255,.025),0 0 0 110px rgba(255,255,255,.018)}
+    .hero-content{position:relative;z-index:1;max-width:720px}
+    .eyebrow{display:flex;align-items:center;gap:10px;color:#e7c783;text-transform:uppercase;font-size:11px;letter-spacing:.17em;font-weight:800}
+    .eyebrow:before{content:"";width:25px;height:1px;background:var(--gold)}
+    h1{font-size:clamp(40px,6vw,64px);line-height:1.08;letter-spacing:-.045em;margin:20px 0 18px;font-weight:800}
+    h1 span{color:#e7c783}
+    .hero-copy{max-width:570px;color:#cbd5e0;font-size:17px;margin:0 0 30px}
+    .button-row{display:flex;gap:12px;flex-wrap:wrap}
+    .button{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 19px;border-radius:7px;text-decoration:none;font-size:14px;font-weight:800;border:1px solid transparent;cursor:pointer;font-family:inherit;transition:background .15s ease,border-color .15s ease}
+    .button-primary{background:var(--gold);color:#17283d}
+    .button-primary:hover{background:#e5bd72}
+    .button-outline{border-color:#718096;color:#fff;background:transparent}
+    .button-outline:hover{background:rgba(255,255,255,.08)}
+    .hero-foot{font-size:12px;color:#aab8c8;margin-top:19px}
+    .quick-facts{background:white;border-bottom:1px solid var(--line)}
+    .facts{display:grid;grid-template-columns:repeat(3,1fr);padding:20px 0;gap:20px}
+    .fact{display:flex;align-items:center;justify-content:center;gap:10px;font-size:13px;color:#465568}
+    .fact-icon{width:30px;height:30px;border:1px solid var(--line);border-radius:7px;display:grid;place-items:center;color:var(--navy);font-size:15px}
+    section{padding:72px 0}
+    .section-intro{max-width:620px;margin:0 auto 34px;text-align:center}
+    .section-label{color:var(--green);font-size:11px;letter-spacing:.15em;text-transform:uppercase;font-weight:850}
+    h2{font-size:clamp(28px,4vw,38px);line-height:1.2;letter-spacing:-.035em;color:var(--navy);margin:10px 0}
+    .section-intro p{font-size:15px;color:var(--muted);margin:0}
+    .feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .feature{background:#fff;border:1px solid var(--line);border-radius:10px;padding:23px}
+    .feature-icon{font-size:20px;color:var(--navy);width:38px;height:38px;background:#f1f3f6;border-radius:8px;display:grid;place-items:center}
+    .feature h3{font-size:16px;color:var(--navy);margin:15px 0 6px}
+    .feature p{font-size:13px;color:var(--muted);margin:0}
+    .how{background:#eef1f5}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .step{background:#fff;border:1px solid #e1e6ec;border-radius:10px;padding:21px}
+    .step-number{font-size:11px;font-weight:900;letter-spacing:.1em;color:#a4772e}
+    .step h3{font-size:15px;color:var(--navy);margin:8px 0 5px}
+    .step p{font-size:13px;color:var(--muted);margin:0}
+    .disclaimer{margin-top:22px;padding:15px 17px;background:#fff;border:1px solid #e4e8ed;border-left:3px solid var(--gold);border-radius:5px;color:#596779;font-size:12px}
+    .faq{max-width:760px;margin:auto}
+    details{background:white;border:1px solid var(--line);border-radius:8px;padding:15px 17px;margin:9px 0}
+    summary{font-size:14px;font-weight:750;color:var(--navy);cursor:pointer}
+    details p{font-size:13px;color:var(--muted);margin:10px 0 0}
+    .final-cta{background:var(--navy);color:white;text-align:center;padding:58px 0}
+    .final-cta h2{color:white;margin-top:0}
+    .final-cta p{color:#c5d0dc;font-size:14px;max-width:550px;margin:0 auto 22px}
+    footer{background:#0d1b2b;color:#aeb9c7;padding:25px 0;font-size:12px}
+    .footer-main{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+    .footer-brand{color:white;font-weight:850;letter-spacing:.08em}
+    .footer-link{color:#e7c783;text-decoration:none}
+    .legal{font-size:11px;color:#8291a3;max-width:850px;margin:13px 0 0}
+    @media(max-width:720px){
+      .container{width:min(100% - 30px,1080px)}
+      .topbar .container{height:auto;min-height:34px}
+      nav{height:66px}
+      .nav-link{display:none}
+      .nav-button{margin-left:0;padding:9px 11px;font-size:12px}
+      .hero{padding:65px 0}
+      .hero-copy{font-size:15px}
+      .facts{grid-template-columns:1fr;gap:12px;padding:17px 0}
+      .fact{justify-content:flex-start}
+      section{padding:56px 0}
+      .feature-grid,.steps{grid-template-columns:1fr}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container"><span>INDEPENDENT PRACTICE REVIEWER</span><strong>Train today. Serve tomorrow.</strong></div>
+  </div>
+  <header>
+    <div class="container">
+      <nav aria-label="Main navigation">
+        <a class="brand" href="#" aria-label="Road to Uniform home">
+          <span class="brand-mark">RTU</span><span class="brand-name">ROAD TO UNIFORM</span>
+        </a>
+        <div>
+          <a class="nav-link" href="#about">About</a>
+          <a class="nav-link" href="#how">How it works</a>
+          <a class="nav-link" href="#faq">FAQ</a>
+          <a class="nav-button" href="https://enricorequino0-star.github.io/road-to-uniform/" target="_blank" rel="noopener">Open Reviewer ↗</a>
+        </div>
+      </nav>
+    </div>
+  </header>
 
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <div class="eyebrow">Prepare with purpose</div>
+          <h1>Take the next step<br>toward your <span>goal.</span></h1>
+          <p class="hero-copy">A simple place to practice, review, and build your confidence as you prepare for your uniformed-service journey.</p>
+          <div class="button-row">
+            <a class="button button-primary" href="https://enricorequino0-star.github.io/road-to-uniform/" target="_blank" rel="noopener">Start reviewing <span aria-hidden="true">→</span></a>
+            <button class="button button-outline" id="shareBtn" type="button">Share this website</button>
+          </div>
+          <div class="hero-foot">Accessible through your browser on phone, tablet, or computer.</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="quick-facts">
+      <div class="container facts">
+        <div class="fact"><span class="fact-icon">▣</span> Study on supported devices</div>
+        <div class="fact"><span class="fact-icon">✓</span> Practice at your own pace</div>
+        <div class="fact"><span class="fact-icon">◎</span> Easy access through your browser</div>
+      </div>
+    </div>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-intro">
+          <div class="section-label">About the reviewer</div>
+          <h2>Make preparation part of your routine.</h2>
+          <p>Road to Uniform is an independent online practice resource designed to support self-paced study. Use it as one part of your preparation.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature">
+            <div class="feature-icon">✎</div>
+            <h3>Practice questions</h3>
+            <p>Explore the available practice materials and test your understanding as you study.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon">◷</div>
+            <h3>Learn at your pace</h3>
+            <p>Study when it works for you. Revisit topics that need more attention.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon">▤</div>
+            <h3>Simple experience</h3>
+            <p>Open the reviewer in a modern web browser without installing a separate application.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="how" id="how">
+      <div class="container">
+        <div class="section-intro">
+          <div class="section-label">Getting started</div>
+          <h2>Start with three simple steps.</h2>
+          <p>Make the most of each study session with a steady and focused approach.</p>
+        </div>
+        <div class="steps">
+          <article class="step"><div class="step-number">STEP 01</div><h3>Open the reviewer</h3><p>Use the button on this page to visit the Road to Uniform practice website.</p></article>
+          <article class="step"><div class="step-number">STEP 02</div><h3>Choose what to review</h3><p>Explore the available sections and follow the instructions on the reviewer.</p></article>
+          <article class="step"><div class="step-number">STEP 03</div><h3>Keep practicing</h3><p>Review consistently and check official sources for current examination and recruitment information.</p></article>
+        </div>
+        <div class="disclaimer"><strong>Notice:</strong> Road to Uniform is an independent educational resource. It is not an official website of, or affiliated with, the Philippine Coast Guard, PNP, BFP, AFP, BJMP, or any government agency. It does not guarantee examination results, recruitment, or employment. Always verify requirements and announcements through the relevant agency's official channels.</div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <div class="section-intro">
+          <div class="section-label">FAQ</div>
+          <h2>Good to know.</h2>
+        </div>
+        <div class="faq">
+          <details><summary>Is this an official government website?</summary><p>No. Road to Uniform is an independent practice reviewer and is not affiliated with or endorsed by any government agency.</p></details>
+          <details><summary>Can I use it on my phone?</summary><p>Yes. You can open the reviewer using a modern browser on a supported phone, tablet, or computer. An internet connection is needed to load the public website.</p></details>
+          <details><summary>Will this reviewer guarantee that I pass?</summary><p>No. It is a study aid only. Use it alongside official materials and the latest information published by the relevant agency.</p></details>
+          <details><summary>Where should I check application requirements?</summary><p>Check the official website and verified communication channels of the agency you are interested in. Requirements and schedules may change.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta">
+      <div class="container">
+        <h2>Your preparation starts here.</h2>
+        <p>Take a focused step toward your goal. Visit Road to Uniform and explore the available practice materials.</p>
+        <a class="button button-primary" href="https://enricorequino0-star.github.io/road-to-uniform/" target="_blank" rel="noopener">Visit Road to Uniform →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-main">
+        <span class="footer-brand">ROAD TO UNIFORM</span>
+        <span>Train today. Serve tomorrow.</span>
+        <a class="footer-link" href="https://enricorequino0-star.github.io/road-to-uniform/" target="_blank" rel="noopener">Open reviewer ↗</a>
+      </div>
+      <p class="legal">Independent educational practice resource. Agency names are used only to describe areas of preparation and do not imply government affiliation or endorsement. Verify all official information directly with the relevant agency.</p>
+      <p class="legal">© <span id="year"></span> Road to Uniform.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    const shareButton = document.getElementById("shareBtn");
+    shareButton.addEventListener("click", async () => {
+      const data = {
+        title: "Road to Uniform",
+        text: "Explore Road to Uniform, an independent online practice reviewer.",
+        url: "https://enricorequino0-star.github.io/road-to-uniform/"
+      };
+      try {
+        if (navigator.share) {
+          await navigator.share(data);
+        } else if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(data.url);
+          shareButton.textContent = "Link copied";
+          setTimeout(() => shareButton.textContent = "Share this website", 2000);
+        } else {
+          window.prompt("Copy this link:", data.url);
+        }
+      } catch (error) {
+        if (error && error.name !== "AbortError") window.prompt("Copy this link:", data.url);
+      }
+    });
+  </script>
+</body>
+</html>
